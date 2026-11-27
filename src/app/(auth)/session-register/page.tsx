@@ -18,6 +18,7 @@ import {
   ArrowRight,
   Loader2,
 } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 
 // ---------- Fonts ----------
 const display = Space_Grotesk({
@@ -118,6 +119,8 @@ function extractErrorMessage(result: unknown, fallback: string): string {
 }
 
 export default function SessionRegisterPage() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -159,36 +162,47 @@ export default function SessionRegisterPage() {
         roll: data.roll.trim(),
       };
 
-
       const res = await fetch(
         `https://solver-green-server-production.up.railway.app/api/v1/session-user/`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-        }
+        },
       );
 
       const result = await res.json().catch(() => null);
 
       if (!res.ok) {
         throw new Error(
-          extractErrorMessage(result, "Registration failed. Please try again.")
+          extractErrorMessage(result, "Registration failed. Please try again."),
         );
       }
 
-      toast.success("Registration successful! Redirecting...");
+      //   toast.success("Registration successful! Redirecting...");
 
-      setTimeout(() => {
-        window.location.href = "https://solvergreen.com";
-      }, 1200);
+      //   setTimeout(() => {
+      //     window.location.href = "https://solvergreen.com";
+      //   }, 1200);
+      sessionStorage.setItem(
+        "sessionInvoice",
+        JSON.stringify({
+          ...data, // ফর্মের ডেটা
+          ...(result?.data ?? {}), // API থেকে id, createdAt, isVerified
+          eventName: "CareerCraft: CV Writing & LinkedIn Optimization Workshop",
+        }),
+      );
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : "Something went wrong. Please try again.";
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
       toast.error(message, { style: { whiteSpace: "pre-line" } });
     } finally {
       setSubmitting(false);
     }
+    toast.success("Registration successful!");
+    router.push(`${pathname}/invoice`);
   };
 
   return (
