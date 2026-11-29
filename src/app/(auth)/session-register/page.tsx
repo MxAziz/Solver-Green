@@ -72,7 +72,12 @@ const DEPARTMENTS = [
   "GE",
 ];
 
-const BKASH_NUMBER = "01965718828";
+// const BKASH_NUMBER = "01965718828";
+// const NAGAD_NUMBER = "01946660241";
+const PAYMENT_METHODS = [
+  { name: "bKash", number: "01965718828" },
+  { name: "Nagad", number: "01946660241" },
+];
 
 // Small floating code glyphs scattered across the hero — a nod to the
 // club's programming/skill-development focus. Purely decorative, gated
@@ -122,7 +127,8 @@ export default function SessionRegisterPage() {
   const router = useRouter();
   const pathname = usePathname();
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
+  // const [copied, setCopied] = useState(false);
+  const [copiedMethod, setCopiedMethod] = useState<string | null>(null);
 
   const {
     register,
@@ -141,14 +147,22 @@ export default function SessionRegisterPage() {
     },
   });
 
-  const handleCopyNumber = async () => {
+  const handleCopyNumber = async (method: { name: string; number: string }) => {
     try {
-      await navigator.clipboard.writeText(BKASH_NUMBER);
-      setCopied(true);
-      toast.success("Number copied to clipboard");
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(method.number);
+      setCopiedMethod(method.name);
+      toast.success(`${method.name} number copied to clipboard`);
+      setTimeout(
+        () =>
+          setCopiedMethod((current) =>
+            current === method.name ? null : current,
+          ),
+        2000,
+      );
     } catch {
-      toast.error(`Couldn't copy automatically — number is ${BKASH_NUMBER}`);
+      toast.error(
+        `Couldn't copy automatically — ${method.name} number is ${method.number}`,
+      );
     }
   };
 
@@ -178,16 +192,10 @@ export default function SessionRegisterPage() {
           extractErrorMessage(result, "Registration failed. Please try again."),
         );
       }
-
-      //   toast.success("Registration successful! Redirecting...");
-
-      //   setTimeout(() => {
-      //     window.location.href = "https://solvergreen.com";
-      //   }, 1200);
       sessionStorage.setItem(
         "sessionInvoice",
         JSON.stringify({
-          ...data, // ফর্মের ডেটা
+          ...data,
           ...(result?.data ?? {}), // API থেকে id, createdAt, isVerified
           eventName: "CareerCraft: CV Writing & LinkedIn Optimization Workshop",
         }),
@@ -422,37 +430,38 @@ export default function SessionRegisterPage() {
                     </div>
                     <div className="my-3 h-px bg-white/10" />
                     <dl className="space-y-2.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <dt className="text-white/50">method</dt>
-                        <dd className="text-right text-white/90">
-                          bKash
-                          <br />
-                        </dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-2">
-                        <dt className="text-white/50">number</dt>
-                        <dd className="flex items-center gap-1.5 text-white">
-                          {BKASH_NUMBER}
-                          <button
-                            type="button"
-                            onClick={handleCopyNumber}
-                            aria-label="Copy bKash number"
-                            className="rounded-md p-1 text-white/60 transition hover:bg-white/10 hover:text-[#3FAE73]"
+                      <dl className="space-y-2.5">
+                        {PAYMENT_METHODS.map((method) => (
+                          <div
+                            key={method.name}
+                            className="flex items-center justify-between gap-2"
                           >
-                            {copied ? (
-                              <Check className="h-3.5 w-3.5" />
-                            ) : (
-                              <Copy className="h-3.5 w-3.5" />
-                            )}
-                          </button>
-                        </dd>
-                      </div>
-                      <div className="flex items-start justify-between gap-2">
-                        <dt className="text-white/50">reference</dt>
-                        <dd className="text-right text-white/90">
-                          &lt;name&gt;&lt;roll&gt;
-                        </dd>
-                      </div>
+                            <dt className="text-white">{method.name}</dt>
+                            <dd className="flex items-center gap-1.5 text-white">
+                              {method.number}
+                              <button
+                                type="button"
+                                onClick={() => handleCopyNumber(method)}
+                                aria-label={`Copy ${method.name} number`}
+                                className="rounded-md p-1 text-white/60 transition hover:bg-white/10 hover:text-[#3FAE73]"
+                              >
+                                {copiedMethod === method.name ? (
+                                  <Check className="h-3.5 w-3.5" />
+                                ) : (
+                                  <Copy className="h-3.5 w-3.5" />
+                                )}
+                              </button>
+                            </dd>
+                          </div>
+                        ))}
+
+                        <div className="flex items-start justify-between gap-2">
+                          <dt className="text-white/90">reference</dt>
+                          <dd className="text-right text-white/90">
+                            &lt;name&gt;&lt;roll&gt;
+                          </dd>
+                        </div>
+                      </dl>
                     </dl>
                     <p className="mt-4 border-t border-dashed border-white/15 pt-3 text-[11px] leading-relaxed text-white/50">
                       Example Reference:{" "}
@@ -506,9 +515,9 @@ export default function SessionRegisterPage() {
                   </>
                 )}
               </button>
-              <p className="mt-3 text-center text-xs text-[#6B7280]">
-                We&apos;ll confirm your seat by email once your payment is
-                verified.
+              <p className="mt-3 text-center text-xs text-[#e34916]">
+                বিঃদ্রঃ সার্ভার জটিলতার কারণে রেজিস্ট্রেশন প্রক্রিয়া কিছুটা
+                ধীরগতির হতে পারে। অনুগ্রহ করে একটু অপেক্ষা করুন।
               </p>
               <p className="mt-3 text-center text-xs text-[#6B7280]">
                 Developed by{" "}

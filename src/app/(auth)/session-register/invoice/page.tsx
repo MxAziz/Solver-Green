@@ -247,7 +247,6 @@ function InvoiceCard({
         </p>
         <dl className="mt-3 space-y-3 text-sm">
           <InfoRow label="Workshop" value={invoice.eventName ?? DEFAULT_EVENT} />
-          <InfoRow label="Payment method" value="bKash" />
           <InfoRow label="Transaction ID" value={invoice.transactionId ?? "—"} mono />
         </dl>
 
