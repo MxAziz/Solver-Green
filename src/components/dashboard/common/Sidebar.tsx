@@ -44,6 +44,7 @@ const MANAGE_ITEMS: Omit<NavItem, "badge">[] = [
   { label: "Events", href: "/dashboard/events", icon: CalendarRange },
   { label: "Verify Payments", href: "/dashboard/payments", icon: Wallet },
   { label: "Members", href: "/dashboard/members", icon: UsersRound },
+  { label: "Volunteers", href: "/dashboard/volunteers", icon: UsersRound },
   { label: "Announcements", href: "/dashboard/announcements", icon: Megaphone },
   { label: "Settings", href: "/dashboard/settings", icon: Settings2 },
 ];
