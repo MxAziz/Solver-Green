@@ -282,11 +282,12 @@ export default function VolunteerRegisterPage() {
             </div>
 
             <h1 className="font-display mt-3 text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">
-              Volunteer Registration
+              Volunteer Registration Closed
             </h1>
 
             <p className="font-mono-brand mt-3 text-sm text-white/70 sm:text-base">
-              &gt; join_the_team
+              {/* &gt; join_the_team */}
+              &gt; Thank you for your interest in joining Solver Green!
               <span className="animate-blink text-[#3FAE73]">_</span>
             </p>
           </div>
